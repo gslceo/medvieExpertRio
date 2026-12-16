@@ -1,0 +1,50 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateConclusionArchivesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('conclusion_archives', function (Blueprint $table) {
+            $table->id();
+
+            $table->integer("customer_archive_id"); 
+            $table->integer("conclusion_id");  
+            $table->string("motif");
+            $table->integer("conclusion");    
+            $table->string("comment")->nullable();
+            $table->string("prevention_tips")->nullable();    
+            $table->string("mr_general_state")->nullable();
+            $table->string("mr_conclusion")->nullable();
+            $table->string("file")->nullable();
+            $table->string("mr_recommandation")->nullable();
+            $table->dateTime("last_send_at")->nullable();
+            $table->integer("last_send_by")->nullable();
+            $table->dateTime("validated_at")->nullable();
+            $table->integer("user_id"); 
+
+            //NEW
+            $table->integer("printed")->default(0);
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('conclusion_archives');
+    }
+}

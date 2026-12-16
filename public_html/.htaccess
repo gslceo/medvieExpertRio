@@ -1,0 +1,53 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f 
+    RewriteRule ^ index.php [L]  
+
+     # force ssl
+    RewriteCond     %{SERVER_PORT} ^80$
+    RewriteRule     ^(.*)$ https://%{SERVER_NAME}%{REQUEST_URI} [L,R]
+    
+    <IfModule mod_headers.c>
+        #CSP HEADER
+        Header add Content-Security-Policy "\
+            default-src 'self' 'unsafe-inline' https://cdn.tiny.cloud https://patient.medvitale.app https://gstatic.com https://www.gstatic.com https://fonts.googleapis.com https://cdnjs.cloudflare.com https://sp.tinymce.com https://unpkg.com ; \
+            style-src 'self' 'unsafe-inline' https://fonts.gstatic.com https://gstatic.com https://www.gstatic.com https://fonts.googleapis.com https://patient.medvitale.app https://cdn.tiny.cloud https://sp.tinymce.com https://unpkg.com ; \
+            img-src 'self' data: 'unsafe-inline' https://www.google-analytics.com https://patient.medvitale.app http://www.google-analytics.com   ; \
+            font-src 'self' 'unsafe-inline' https://fonts.gstatic.com ;"   
+        #X-FRAME HEADER 
+        #Header always append X-Frame-Options SAMEORIGIN 
+        #CORS
+        Header set Access-Control-Allow-Origin "https://patient.medvitale.app"
+
+        Header set X-Content-Type-Options "nosniff"
+        Header set Strict-Transport-Security "max-age=31536000" env=HTTPS
+        Header set Referrer-Policy "same-origin"
+
+        # cache images/pdf docs for 10 days
+        <FilesMatch "\.(ico|pdf|jpg|jpeg|png|gif|js)$"> 
+            Header set Cache-Control "max-age=864000, public, must-revalidate"
+        </FilesMatch>
+        # cache html/htm/xml/txt files for 2 hours
+        <FilesMatch "\.(html|htm|xml|txt|xsl)$">
+            Header set Cache-Control "max-age=7200, must-revalidate"
+        </FilesMatch>
+    </IfModule>
+    
+</IfModule>
+ 	

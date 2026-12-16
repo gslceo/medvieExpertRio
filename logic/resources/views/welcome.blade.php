@@ -1,0 +1,1 @@
+/Users/ceomain/guineeconnect.com/resources/views/welcome.blade.php
