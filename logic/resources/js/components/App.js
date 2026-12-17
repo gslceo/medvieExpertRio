@@ -13,6 +13,7 @@ import Reports from '../pages/Reports';
 import PlatformUsersManagement from '../pages/PlatformUsersManagement';
 import AccountConfig from '../pages/AccountConfig';
 import Cashier from '../pages/Cashier';
+import ImportCandidates from '../pages/ImportCandidates';
 import {ConfigProvider} from 'antd';
 import Consultations from '../pages/Consultations';
 import Departments from '../pages/Departments';
@@ -59,6 +60,7 @@ function App() {
                 <Route path="/employeeinfo/:id" element={<EmployeeId/>}/>
                 <Route path='home' element={<Home/>}>   
                     <Route path='/home' element={<Dashboard/>}/>
+                    <Route path='importcandidates' element={<ImportCandidates/>}/>
                     <Route path='/home/:userid' element={<Dashboard/>}/>
                     <Route path="patient/:pid" element={<PatientPage/>}/> 
                     <Route path='dashboard' element={<Dashboard/>}/>
@@ -101,4 +103,4 @@ if (document.getElementById('app')) {
         <App/>
     </Provider>    
     , document.getElementById('app'));
-} 
+}

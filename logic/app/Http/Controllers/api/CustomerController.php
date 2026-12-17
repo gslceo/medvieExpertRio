@@ -1000,4 +1000,38 @@ class CustomerController extends Controller {
         ]);
         return response()->json(['status' => 200, 'message' => "Opération réussie"]);  
     }
+    public function import(Request $r)
+    {
+        if (!Auth::check())
+            return response()->json(['status' => 500, 'message' => "Aucune session active"]);
+
+        $v = Validator::make($r->all(), [
+            'file'       => 'required|file|mimes:xlsx,xls,csv|max:5120',
+            'company_id' => 'required|integer',
+            'user_id'    => 'required|integer',
+        ]);
+        if ($v->fails())
+            return response()->json(['status' => 300, 'message' => 'Données invalides : ' . $v->errors()]);
+
+        if (Auth::user()->id != $r->input('user_id'))
+            return response()->json(['status' => 400, 'message' => "Accès refusé"]);
+
+        $company = Company::find($r->input('company_id'));
+        if (!$company)
+            return response()->json(['status' => 404, 'message' => "Entreprise introuvable"]);
+
+        try {
+            $import = new \App\Imports\CustomersImport($company, (int)$r->input('user_id'));
+            \Maatwebsite\Excel\Facades\Excel::import($import, $r->file('file'));
+
+            return response()->json([
+                'status'        => 200,
+                'message'       => "Import terminé : {$import->successCount} candidat(s) enregistré(s)",
+                'success_count' => $import->successCount,
+                'errors'        => $import->errors,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 500, 'message' => "Erreur import : " . $e->getMessage()]);
+        }
+    }
 }  

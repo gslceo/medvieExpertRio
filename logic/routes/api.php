@@ -114,6 +114,7 @@ Route::post("/forwardprocess", 'App\Http\Controllers\api\CustomerController@forw
 Route::post("/getcustomerfromcode", 'App\Http\Controllers\api\CustomerController@getFromCode'); 
 Route::post("/redirectcandicate", 'App\Http\Controllers\api\CustomerController@redirectCandidate');  
 Route::post("/setidfile", 'App\Http\Controllers\api\CustomerController@setIdFile');  
+Route::post('/importcustomers', 'App\Http\Controllers\api\CustomerController@import');
 
 
 //MEDICAL_QUESTIONS 

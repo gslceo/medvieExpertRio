@@ -115,9 +115,7 @@ class CreateMedecineQuestionsTable extends Migration
           $table->integer("spend_more_time_home_job")->nullable();
           $table->integer("sleepless_thinking")->nullable();
           $table->integer("is_often_down")->nullable();
-          $table->integer("sleepless_thinking")->nullable();
           $table->integer("cant_concentrate_task")->nullable();
-          $table->integer("has_nervous_trouble")->nullable();
           $table->integer("do_people_say_worry")->nullable();
           $table->integer("has_muscle_underpressure")->nullable();
           $table->integer("cant_sit_without_move")->nullable();
@@ -247,7 +245,6 @@ class CreateMedecineQuestionsTable extends Migration
          $table->integer("eye_flow")->nullable();
          $table->integer("nose_normal")->nullable();
          $table->integer("throat_normal")->nullable();
-         $table->integer("teeth_mouth_normal")->nullable();
          $table->integer("hernia_sites")->nullable();
          $table->integer("neurological_examination")->nullable();
          $table->integer("reflex")->nullable();

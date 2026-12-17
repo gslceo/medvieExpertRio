@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from "react";
 import {Row, Container, Col, Table} from 'react-bootstrap';
+import {useNavigate} from 'react-router-dom';
 import {Flex, Radio, Skeleton, message, Button, DatePicker, Input, Select, Modal, Tabs, Drawer, Descriptions, Statistic, notification, Space, Form, Popover} from 'antd';
 import NewCustomer from "../components/forms/NewCustomer";
 import moment from "moment";
@@ -16,6 +17,7 @@ const {RangePicker} = DatePicker
 const {confirm} = Modal ; 
 
 const Cashier = () => {
+    const navigate = useNavigate();
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [dataChanged, setDataChanged] = useState([]); 
     const [isDataLoading, setIsDataLoading] = useState(true);
@@ -210,7 +212,7 @@ const Cashier = () => {
                 if(response.data.status==200){
                     setCompOptions([{value: 0, label: "TOUTES"}]);  
                     response.data.companyList.forEach(c => {
-                        setCompOptions(prev => [...prev, {value: c.id, label: c.label}]);
+                        setCompOptions(prev => [...prev, {value: c.id, label: c.name}]); 
                     }); 
                 }else{ 
                     message.error({content: 'Une erreur est survenue', delay: 4});
@@ -225,14 +227,23 @@ const Cashier = () => {
         <Container>
             <Row>
                 <Col lg={12} md={12}>
-                    <Space.Compact 
-                        style={{
-                            width: '100%', 
-                        }}
-                        >
-                        <Input size="large" onChange={handleExCodeChange} placeholder="Orienter un dossier existant" />
-                        <Button loading={exSearchLoading} type="primary" onClick={() => {handleGetEx()}} size="large"><b>RECHERCHE</b></Button>
-                    </Space.Compact>
+                    <div style={{display: 'flex', gap: '8px', width: '100%', alignItems: 'stretch'}}>
+                        <div style={{flex: '1 1 55%'}}>
+                            <Space.Compact style={{width: '100%'}}>
+                                <Input size="large" onChange={handleExCodeChange} placeholder="Orienter un dossier existant" />
+                                <Button loading={exSearchLoading} type="primary" onClick={() => {handleGetEx()}} size="large"><b>RECHERCHE</b></Button>
+                            </Space.Compact>
+                        </div>
+                        <div style={{flex: '1 1 45%'}}>
+                            <Button 
+                                type="primary" 
+                                size="large" 
+                                block
+                                onClick={() => navigate('/home/importcandidates')}>
+                                <b>IMPORTER CANDIDATS </b>
+                            </Button>
+                        </div>
+                    </div>
                     <br/> 
                     <Tabs items={items} animated/>
                 </Col>  

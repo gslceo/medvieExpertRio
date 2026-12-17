@@ -31,9 +31,7 @@ class CreateConclusionsTable extends Migration
             $table->integer("user_id"); 
             $table->integer("snst_code")->nullable();
 
-            //NEW
-            $table->integer("printed")->default(0);
-
+            
             $table->timestamps(); 
         });
     }
